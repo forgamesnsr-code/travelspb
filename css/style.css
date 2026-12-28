@@ -1,5 +1,4 @@
-
-/*--- Общие настройки */
+/*--- Общие настройки ---*/
 
 * {
     box-sizing: border-box;
@@ -8,6 +7,8 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 85px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -16,13 +17,42 @@ body {
     color: #17283b;
     font-family: Arial, sans-serif;
     font-size: 13px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
-/*--- Шапка */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*--- Страница: как в FitWay (1180px по центру) ---*/
+
+.page {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 0 40px rgba(15, 23, 42, .06);
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*--- Шапка ---*/
 
 .navbar {
     min-height: 65px;
     padding: 8px 0;
+    background: #fff;
     box-shadow: 0 2px 8px #18334c0c;
     z-index: 1000;
 }
@@ -35,7 +65,7 @@ body {
     justify-content: center;
     border-radius: 9px;
     background: #1769c2;
-    color: white;
+    color: #fff;
     font-size: 21px;
     margin-right: 9px;
 }
@@ -102,19 +132,26 @@ body {
     font-size: 11px;
 }
 
-/*--- Главный баннер */
+/*--- Баннер ---*/
 
 .hero {
     width: 100%;
     overflow: hidden;
 }
 
+.carousel-inner,
+.carousel-item {
+    width: 100%;
+    max-width: 100%;
+}
+
 .hero-slide {
-    min-height: 340px;
+    min-height: 360px;
+    width: 100%;
     display: flex;
     align-items: center;
     position: relative;
-    color: white;
+    color: #fff;
     background-repeat: no-repeat;
     background-size: cover;
 }
@@ -128,7 +165,6 @@ body {
             rgba(7, 27, 49, .12) 100%
         ),
         url("../images/banner-palace-panorama.jpg");
-
     background-position: center, center 58%;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
@@ -143,7 +179,6 @@ body {
             rgba(7, 27, 49, .12) 100%
         ),
         url("../images/place-hermitage.jpg");
-
     background-position: center, center 50%;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
@@ -158,18 +193,19 @@ body {
             rgba(7, 27, 49, .12) 100%
         ),
         url("../images/banner-neva-bridges.jpg");
-
     background-position: center, center 50%;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
 }
 
+/* Текст баннера: сдвинут вправо, чтобы не перекрывала стрелка */
 .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
-    padding-top: 42px;
-    padding-bottom: 42px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 64px;
 }
 
 .hero-label {
@@ -179,10 +215,10 @@ body {
 }
 
 .hero h1 {
-    max-width: 650px;
-    font-size: 42px;
+    max-width: 560px;
+    font-size: 40px;
     font-weight: bold;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
 .hero h5 {
@@ -191,7 +227,7 @@ body {
 }
 
 .hero p {
-    max-width: 500px;
+    max-width: 460px;
     font-size: 11px;
     line-height: 1.6;
     color: #e4edf7;
@@ -213,12 +249,22 @@ body {
     border-radius: 50%;
 }
 
+/* Стрелки карусели — компактные и не поверх текста */
 .carousel-control-prev,
 .carousel-control-next {
-    width: 7%;
+    width: 44px;
+    opacity: .7;
 }
 
-/*--- Категории */
+.carousel-control-prev {
+    left: 8px;
+}
+
+.carousel-control-next {
+    right: 8px;
+}
+
+/*--- Категории ---*/
 
 .categories-section {
     background: #eef4fa;
@@ -228,7 +274,7 @@ body {
 
 .categories-row {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 9px;
 }
 
@@ -238,7 +284,7 @@ body {
     align-items: center;
     gap: 9px;
     padding: 8px;
-    background: white;
+    background: #fff;
     border: 1px solid #e8edf3;
     border-radius: 9px;
     color: #24364a;
@@ -261,44 +307,17 @@ body {
     font-size: 18px;
 }
 
-.category-icon.blue {
-    background: #eaf3fc;
-    color: #1769c2;
-}
-
-.category-icon.purple {
-    background: #f0edff;
-    color: #7661c9;
-}
-
-.category-icon.orange {
-    background: #fff1df;
-    color: #df9b32;
-}
-
-.category-icon.yellow {
-    background: #fff8df;
-    color: #d7a928;
-}
-
-.category-icon.green {
-    background: #e4f7ef;
-    color: #2ba77b;
-}
-
-.category-icon.pink {
-    background: #f6eafa;
-    color: #9761c1;
-}
+.category-icon.blue { background: #eaf3fc; color: #1769c2; }
+.category-icon.purple { background: #f0edff; color: #7661c9; }
+.category-icon.orange { background: #fff1df; color: #df9b32; }
+.category-icon.yellow { background: #fff8df; color: #d7a928; }
+.category-icon.green { background: #e4f7ef; color: #2ba77b; }
+.category-icon.pink { background: #f6eafa; color: #9761c1; }
 
 .category b,
-.category small {
-    display: block;
-}
+.category small { display: block; }
 
-.category b {
-    font-size: 10px;
-}
+.category b { font-size: 10px; }
 
 .category small {
     color: #8492a2;
@@ -306,15 +325,19 @@ body {
     margin-top: 3px;
 }
 
-/*--- Основная сетка */
+/*--- Основная сетка ---*/
 
 .main-layout {
     padding-top: 22px;
+    padding-bottom: 10px;
 }
 
-.content-section {
-    margin-bottom: 25px;
-}
+.main-layout .row { --bs-gutter-x: 1.5rem; }
+
+.main-layout .col-lg-8,
+.main-layout .col-lg-4 { min-width: 0; }
+
+.content-section { margin-bottom: 25px; }
 
 .section-title {
     display: flex;
@@ -337,7 +360,7 @@ body {
     text-decoration: none;
 }
 
-/*--- Карточки достопримечательностей */
+/*--- Карточки достопримечательностей ---*/
 
 .place-card {
     border: 1px solid #e5ebf1;
@@ -346,6 +369,7 @@ body {
     height: 100%;
     transition: .2s;
     box-shadow: 0 3px 9px #19344f08;
+    background: #fff;
 }
 
 .place-card:hover {
@@ -367,6 +391,7 @@ body {
     font-size: 10px;
     text-align: center;
     padding: 10px;
+    background: #e8eff6;
 }
 
 .place-placeholder img {
@@ -375,17 +400,6 @@ body {
     position: absolute;
     inset: 0;
     object-fit: cover;
-}
-
-.place-placeholder .favorite {
-    z-index: 1;
-}
-
-.placeholder-isaac,
-.placeholder-hermitage,
-.placeholder-fortress,
-.placeholder-kazan {
-    background: #e8eff6;
 }
 
 .favorite {
@@ -399,11 +413,10 @@ body {
     display: grid;
     place-items: center;
     color: #1769c2;
+    z-index: 1;
 }
 
-.place-card .card-body {
-    padding: 10px;
-}
+.place-card .card-body { padding: 10px; }
 
 .place-card h6 {
     font-size: 11px;
@@ -417,9 +430,7 @@ body {
     font-size: 9px;
 }
 
-.place-card .badge {
-    font-size: 8px;
-}
+.place-card .badge { font-size: 8px; }
 
 .rating {
     font-size: 10px;
@@ -440,77 +451,86 @@ body {
     margin-bottom: 9px;
 }
 
-.place-card .btn {
-    font-size: 9px;
-}
+.place-card .btn { font-size: 9px; }
 
-/*--- Маршрут */
+/*--- Маршрут: ровная линия в ряд ---*/
 
-.route-list {
+.route-list.list-group {
     display: flex;
-    overflow-x: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow: hidden;
     border: 1px solid #e6ecf2;
     border-radius: 9px;
-    background: white;
+    background: #fff;
+    width: 100%;
+    max-width: 100%;
 }
 
-.route-step {
-    flex: 1 0 115px;
+.route-list .route-step {
+    flex: 1 1 0;
     min-width: 0;
-    padding: 12px 9px;
-    border: 0;
-    border-right: 1px solid #edf1f5;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 6px;
+    padding: 12px 10px;
+    border: 0;
+    border-right: 1px solid #edf1f5;
+    background: #fff;
 }
 
-.step-number {
-    width: 25px;
-    height: 25px;
+.route-list .route-step:last-child { border-right: 0; }
+
+.route-list .step-number {
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     background: #1769c2;
-    color: white;
+    color: #fff;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-.route-step small {
-    color: #8995a2;
+.route-time {
+    color: #8290a0;
     font-size: 9px;
+    font-weight: 600;
 }
 
-.route-step b {
-    font-size: 10px;
-    min-height: 25px;
-}
-
-.route-placeholder {
+.route-photo {
     width: 100%;
-    height: 65px;
-    border-radius: 5px;
+    height: 68px;
     overflow: hidden;
+    border-radius: 5px;
     background: #e8eff6;
 }
 
-.route-placeholder img {
+.route-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.route-one,
-.route-two,
-.route-three,
-.route-four,
-.route-five {
-    background: #e8eff6;
+.route-description b {
+    display: block;
+    color: #24364a;
+    font-size: 10px;
+    margin-bottom: 2px;
+    line-height: 1.25;
 }
 
-/*--- Полезная информация */
+.route-description small {
+    color: #8290a0;
+    font-size: 8px;
+    line-height: 1.3;
+}
+
+/*--- Полезная информация ---*/
 
 .useful-card {
     height: 100%;
@@ -518,7 +538,7 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
-    background: white;
+    background: #fff;
     border: 1px solid #e7edf3;
     border-radius: 8px;
     padding: 10px;
@@ -536,20 +556,9 @@ body {
     font-size: 16px;
 }
 
-.useful-icon.purple {
-    background: #f0edff;
-    color: #7661c9;
-}
-
-.useful-icon.orange {
-    background: #fff1df;
-    color: #df9b32;
-}
-
-.useful-icon.green {
-    background: #e4f7ef;
-    color: #2ba77b;
-}
+.useful-icon.purple { background: #f0edff; color: #7661c9; }
+.useful-icon.orange { background: #fff1df; color: #df9b32; }
+.useful-icon.green { background: #e4f7ef; color: #2ba77b; }
 
 .useful-card b {
     display: block;
@@ -562,10 +571,10 @@ body {
     font-size: 8px;
 }
 
-/*--- Правая колонка */
+/*--- Правая колонка ---*/
 
 .side-card {
-    background: white;
+    background: #fff;
     border: 1px solid #e5ebf1;
     border-radius: 10px;
     padding: 12px;
@@ -579,7 +588,7 @@ body {
     margin-bottom: 10px;
 }
 
-/*--- Времена года */
+/*--- Времена года ---*/
 
 .season-tabs {
     display: grid;
@@ -601,13 +610,11 @@ body {
     gap: 3px;
 }
 
-.season-btn i {
-    font-size: 13px;
-}
+.season-btn i { font-size: 13px; }
 
 .season-btn.active {
     background: #1769c2;
-    color: white;
+    color: #fff;
     border-color: #1769c2;
 }
 
@@ -628,13 +635,10 @@ body {
 .season-placeholder img {
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
 }
 
-.season-content b {
-    font-size: 10px;
-}
+.season-content b { font-size: 10px; }
 
 .season-content p {
     color: #738295;
@@ -643,11 +647,9 @@ body {
     margin: 5px 0 8px;
 }
 
-.season-content .btn {
-    font-size: 9px;
-}
+.season-content .btn { font-size: 9px; }
 
-/*--- Погода */
+/*--- Погода ---*/
 
 .weather-main {
     display: flex;
@@ -711,7 +713,7 @@ body {
     margin-top: 10px;
 }
 
-/*--- Яндекс Карты */
+/*--- Карта ---*/
 
 #cityMap {
     position: relative;
@@ -736,10 +738,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid white;
+    border: 3px solid #fff;
     border-radius: 50%;
     background: #1769c2;
-    color: white;
+    color: #fff;
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
@@ -747,9 +749,7 @@ body {
     transition: transform .2s;
 }
 
-.yandex-map-marker:hover {
-    transform: scale(1.15);
-}
+.yandex-map-marker:hover { transform: scale(1.15); }
 
 .map-place-info {
     position: absolute;
@@ -758,16 +758,14 @@ body {
     left: 10px;
     right: 10px;
     padding: 12px 35px 12px 13px;
-    background: white;
+    background: #fff;
     border-radius: 9px;
     box-shadow: 0 3px 15px rgba(0, 0, 0, .2);
 }
 
 .map-place-info b,
 .map-place-info span,
-.map-place-info small {
-    display: block;
-}
+.map-place-info small { display: block; }
 
 .map-place-info b {
     color: #17283b;
@@ -804,7 +802,7 @@ body {
     text-align: center;
 }
 
-/*--- Подписка */
+/*--- Подписка ---*/
 
 .subscribe-heading {
     display: flex;
@@ -818,7 +816,7 @@ body {
     height: 35px;
     border-radius: 8px;
     background: #1769c2;
-    color: white;
+    color: #fff;
     display: grid;
     place-items: center;
     font-size: 17px;
@@ -826,9 +824,7 @@ body {
 }
 
 .subscribe-heading b,
-.subscribe-heading small {
-    display: block;
-}
+.subscribe-heading small { display: block; }
 
 .subscribe-heading b {
     font-size: 10px;
@@ -863,7 +859,7 @@ body {
     margin-top: 8px;
 }
 
-/*--- Модальное окно */
+/*--- Модальное окно ---*/
 
 .modal-placeholder {
     height: 160px;
@@ -881,12 +877,12 @@ body {
     line-height: 1.6;
 }
 
-/*--- Подвал */
+/*--- Подвал ---*/
 
 .footer {
     margin-top: 25px;
     background: #10263e;
-    color: white;
+    color: #fff;
     padding: 22px 0 14px;
 }
 
@@ -907,13 +903,9 @@ body {
 }
 
 .footer-brand b,
-.footer-brand small {
-    display: block;
-}
+.footer-brand small { display: block; }
 
-.footer-brand b {
-    font-size: 11px;
-}
+.footer-brand b { font-size: 11px; }
 
 .footer-brand small {
     font-size: 8px;
@@ -934,9 +926,7 @@ body {
     text-decoration: none;
 }
 
-.footer-nav a:hover {
-    color: white;
-}
+.footer-nav a:hover { color: #fff; }
 
 .social-links {
     display: flex;
@@ -950,9 +940,7 @@ body {
     text-decoration: none;
 }
 
-.social-links a:hover {
-    color: white;
-}
+.social-links a:hover { color: #fff; }
 
 .footer hr {
     border-color: #ffffff30;
@@ -965,84 +953,88 @@ body {
     text-align: center;
 }
 
-/*--- Адаптивность */
+/*--- Навигация по разделам ---*/
+
+.breadcrumb-wrap {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.breadcrumb { font-size: 10px; }
+
+.breadcrumb a {
+    color: #1769c2;
+    text-decoration: none;
+}
+
+.breadcrumb-item.active { color: #8492a2; }
+
+/*--- Метки категорий ---*/
+
+.category > span:last-child { min-width: 0; }
+
+.category-badge {
+    width: fit-content;
+    margin-top: 4px;
+    font-size: 7px;
+    font-weight: 500;
+}
+
+/*--- Адаптивность ---*/
 
 @media (max-width: 991px) {
     .categories-row {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .header-actions {
-        padding: 10px 0;
-    }
+    .header-actions { padding: 10px 0; }
 
     .season-content {
         grid-template-columns: 90px 1fr;
     }
 }
 
+@media (max-width: 767px) {
+    .page { max-width: 390px; }
+
+    .route-list.list-group { overflow-x: auto; }
+
+    .route-list .route-step { flex: 0 0 130px; }
+
+    .route-photo { height: 60px; }
+}
+
 @media (max-width: 575px) {
-    .hero-slide {
-        min-height: 300px;
-    }
-
-    .hero-slide-one {
-        background-position: center, center 55%;
-    }
-
-    .hero-slide-two {
-        background-position: center, center 50%;
-    }
-
-    .hero-slide-three {
-        background-position: center, center 50%;
-    }
+    .hero-slide { min-height: 300px; }
+    .hero-slide-one { background-position: center, center 55%; }
+    .hero-slide-two { background-position: center, center 50%; }
+    .hero-slide-three { background-position: center, center 50%; }
 
     .hero-content {
-        padding-top: 32px;
-        padding-bottom: 32px;
+        padding: 32px 20px;
     }
 
-    .hero h1 {
-        font-size: 29px;
+    .carousel-control-prev,
+    .carousel-control-next {
+        display: none;
     }
 
-    .hero h5 {
-        font-size: 12px;
-    }
-
-    .hero p {
-        max-width: 300px;
-    }
+    .hero h1 { font-size: 29px; }
+    .hero h5 { font-size: 12px; }
+    .hero p { max-width: 300px; }
 
     .categories-row {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .section-title h2 {
-        font-size: 15px;
-    }
+    .section-title h2 { font-size: 15px; }
 
     .section-title span,
-    .section-title a {
-        font-size: 8px;
-    }
+    .section-title a { font-size: 8px; }
 
-    .place-placeholder {
-        height: 100px;
-    }
-
-    .place-card .card-body {
-        padding: 8px;
-    }
-
-    .place-card p {
-        min-height: 48px;
-    }
-
-    .route-step {
-        flex-basis: 110px;
-    }
+    .place-placeholder { height: 100px; }
+    .place-card .card-body { padding: 8px; }
+    .place-card p { min-height: 48px; }
 
     .season-content {
         grid-template-columns: 100px 1fr;
@@ -1053,155 +1045,18 @@ body {
         min-height: 230px;
     }
 
-    .footer-nav {
-        justify-content: flex-start;
-    }
+    .footer-nav { justify-content: flex-start; }
+    .social-links { justify-content: flex-start; }
 
-    .social-links {
-        justify-content: flex-start;
-    }
-}
-
-
-/*--- Навигация по разделам */
-.breadcrumb-wrap {
-    padding-top: 10px;
-    padding-bottom: 10px;
-}
-
-.breadcrumb {
-    font-size: 10px;
-}
-
-.breadcrumb a {
-    color: #1769c2;
-    text-decoration: none;
-}
-
-.breadcrumb-item.active {
-    color: #8492a2;
-}
-
-/*--- Метки категорий */
-.category > span:last-child {
-    min-width: 0;
-}
-
-.category-badge {
-    width: fit-content;
-    margin-top: 4px;
-    font-size: 7px;
-    font-weight: 500;
-}
-
-/*--- Маршрут Bootstrap list-group */
-.route-list.list-group {
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
-    border: 1px solid #e6ecf2;
-    border-radius: 9px;
-    background: #fff;
-}
-
-.route-list .route-step {
-    display: grid;
-    grid-template-columns: 28px 48px 92px minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    padding: 10px 12px;
-    border: 0;
-    border-bottom: 1px solid #edf1f5;
-    background: #fff;
-}
-
-.route-list .route-step:last-child {
-    border-bottom: 0;
-}
-
-.route-list .step-number {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.route-time {
-    color: #8290a0;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.route-photo {
-    width: 92px;
-    height: 58px;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #e8eff6;
-}
-
-.route-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.route-description b,
-.route-description small {
-    display: block;
-}
-
-.route-description b {
-    color: #24364a;
-    font-size: 11px;
-    margin-bottom: 4px;
-}
-
-.route-description small {
-    color: #8290a0;
-    font-size: 9px;
-}
-
-/*--- Фото сезона */
-.season-placeholder {
-    overflow: hidden;
-}
-
-.season-placeholder img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/*--- Адаптация */
-@media (max-width: 575px) {
     .breadcrumb-wrap {
         padding-top: 8px;
         padding-bottom: 8px;
     }
 
-    .route-list .route-step {
-        grid-template-columns: 27px 43px 76px minmax(0, 1fr);
-        gap: 8px;
-        padding: 9px 8px;
-    }
-
-    .route-photo {
-        width: 76px;
-        height: 54px;
-    }
-
-    .route-description b {
-        font-size: 10px;
-    }
+    .route-description b { font-size: 10px; }
 
     .route-description small,
-    .route-time {
-        font-size: 8px;
-    }
+    .route-time { font-size: 8px; }
 
-    .category-badge {
-        font-size: 6px;
-    }
+    .category-badge { font-size: 6px; }
 }

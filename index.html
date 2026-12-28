@@ -9,376 +9,390 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Яндекс Карты API -->
     <script src="https://api-maps.yandex.ru/v3/?apikey=945d5ca3-ab03-423b-aff8-6bf804726ecc&amp;lang=ru_RU"></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
-    <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="#home">
-            <span class="logo"><i class="bi bi-buildings"></i></span>
-            <span class="brand-text">
-                <b>Мой Петербург</b>
-                <small>Туристический путеводитель</small>
-            </span>
-        </a>
+<div class="page">
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="Открыть меню">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <span class="logo"><i class="bi bi-buildings"></i></span>
+                <span class="brand-text">
+                    <b>Мой Петербург</b>
+                    <small>Туристический путеводитель</small>
+                </span>
+            </a>
 
-        <div class="collapse navbar-collapse" id="mainMenu">
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link active" href="#home">Главная</a></li>
-                <li class="nav-item"><a class="nav-link" href="#places">Достопримечательности</a></li>
-                <li class="nav-item"><a class="nav-link" href="#route">Маршрут</a></li>
-                <li class="nav-item"><a class="nav-link" href="#map">Где посетить</a></li>
-                <li class="nav-item"><a class="nav-link" href="#useful">Полезная информация</a></li>
-            </ul>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <div class="header-actions">
-                <button class="search-button" type="button" aria-label="Поиск" id="searchButton">
-                    <i class="bi bi-search"></i>
-                </button>
-                <a href="#route" class="btn btn-primary plan-button">
-                    <i class="bi bi-heart"></i> План поездки
-                </a>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#places">Достопримечательности</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#route">Маршрут</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#map">Где посетить</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#useful">Полезная информация</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <button class="search-button" type="button" aria-label="Поиск" id="searchButton">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    <a href="#route" class="btn btn-primary plan-button">
+                        <i class="bi bi-heart"></i> План поездки
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-</nav>
-
-<!-- Хлебные крошки -->
-<div class="container breadcrumb-wrap">
-    <nav aria-label="Навигация по сайту">
-        <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="#home">Главная</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Путеводитель по Санкт-Петербургу</li>
-        </ol>
     </nav>
+
+    <!-- ХЛЕБНЫЕ КРОШКИ -->
+    <div class="container breadcrumb-wrap">
+        <nav aria-label="Навигация по сайту">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#home">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Путеводитель по Санкт-Петербургу</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- БАННЕР -->
+    <section id="home" class="hero">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide hero-slide-one">
+                        <div class="container hero-content">
+                            <div class="hero-label">Путеводитель • Достопримечательности</div>
+                            <h1>Санкт-Петербург</h1>
+                            <h5>Город, в который хочется возвращаться</h5>
+                            <p>История, культура, архитектура и неповторимая атмосфера северной столицы России.</p>
+                            <a href="#route" class="btn btn-primary me-2">Посмотреть маршруты <i class="bi bi-arrow-right"></i></a>
+                            <a href="#places" class="btn btn-outline-light">Достопримечательности</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="hero-slide hero-slide-two">
+                        <div class="container hero-content">
+                            <div class="hero-label">Архитектура • История</div>
+                            <h1>Величие Петербурга</h1>
+                            <h5>Каждая улица хранит свою историю</h5>
+                            <p>Откройте для себя дворцы, соборы, музеи и знаменитые набережные.</p>
+                            <a href="#places" class="btn btn-primary">Открыть достопримечательности</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="hero-slide hero-slide-three">
+                        <div class="container hero-content">
+                            <div class="hero-label">Путешествия • Прогулки</div>
+                            <h1>Почувствуйте атмосферу города</h1>
+                            <h5>Ваше путешествие начинается здесь</h5>
+                            <p>Выберите интересные места и составьте собственный маршрут.</p>
+                            <a href="#route" class="btn btn-primary">Составить маршрут</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- КАТЕГОРИИ -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="categories-row">
+                <a href="#places" class="category"><span class="category-icon blue"><i class="bi bi-briefcase-fill"></i></span><span><b>Все места</b><small>120+ объектов</small></span></a>
+                <a href="#places" class="category"><span class="category-icon purple"><i class="bi bi-bank"></i></span><span><b>Музеи</b><small>35 музеев</small><span class="badge rounded-pill text-bg-primary category-badge">Культура</span></span></a>
+                <a href="#places" class="category"><span class="category-icon orange"><i class="bi bi-building"></i></span><span><b>Архитектура</b><small>18 объектов</small><span class="badge rounded-pill text-bg-warning category-badge">Архитектура</span></span></a>
+                <a href="#places" class="category"><span class="category-icon yellow"><i class="bi bi-houses-fill"></i></span><span><b>Храмы</b><small>25 храмов</small><span class="badge rounded-pill text-bg-success category-badge">История</span></span></a>
+                <a href="#places" class="category"><span class="category-icon green"><i class="bi bi-tree-fill"></i></span><span><b>Парки</b><small>14 парков</small><span class="badge rounded-pill text-bg-success category-badge">Отдых</span></span></a>
+                <a href="#places" class="category"><span class="category-icon pink"><i class="bi bi-ticket-perforated-fill"></i></span><span><b>Развлечения</b><small>28 мест</small><span class="badge rounded-pill text-bg-danger category-badge">Досуг</span></span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container main-layout">
+        <div class="row g-4">
+            <div class="col-lg-8">
+
+                <!-- ДОСТОПРИМЕЧАТЕЛЬНОСТИ -->
+                <section id="places" class="content-section">
+                    <div class="section-title">
+                        <h2>Популярные достопримечательности</h2>
+                        <a href="#places">Все достопримечательности <i class="bi bi-arrow-right"></i></a>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <article class="card place-card">
+                                <div class="place-placeholder placeholder-isaac">
+                                    <img src="images/place-isaac-cathedral.jpg" alt="Исаакиевский собор" loading="lazy">
+                                    <span class="favorite"><i class="bi bi-heart"></i></span>
+                                </div>
+                                <div class="card-body">
+                                    <span class="badge text-bg-danger">Популярное</span>
+                                    <h6>Исаакиевский собор</h6>
+                                    <small><i class="bi bi-geo-alt"></i> Исаакиевская площадь</small>
+                                    <div class="rating">★ 4.8 <span>(2 760 отзывов)</span></div>
+                                    <p>Один из главных символов Санкт-Петербурга.</p>
+                                    <button class="btn btn-primary btn-sm w-100 details-button"
+                                        data-title="Исаакиевский собор"
+                                        data-description="Исаакиевский собор — один из крупнейших храмов Санкт-Петербурга. Он известен величественной архитектурой и колоннадой с панорамным видом на город.">
+                                        Подробнее
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <article class="card place-card">
+                                <div class="place-placeholder placeholder-hermitage">
+                                    <img src="images/place-hermitage.jpg" alt="Государственный Эрмитаж" loading="lazy">
+                                    <span class="favorite"><i class="bi bi-heart"></i></span>
+                                </div>
+                                <div class="card-body">
+                                    <span class="badge text-bg-primary">Музей</span>
+                                    <h6>Эрмитаж</h6>
+                                    <small><i class="bi bi-geo-alt"></i> Дворцовая площадь</small>
+                                    <div class="rating">★ 4.9 <span>(5 103 отзыва)</span></div>
+                                    <p>Один из крупнейших музеев мира.</p>
+                                    <button class="btn btn-primary btn-sm w-100 details-button"
+                                        data-title="Государственный Эрмитаж"
+                                        data-description="Эрмитаж — знаменитый музейный комплекс, расположенный в центре Санкт-Петербурга. В его коллекции представлены произведения искусства разных эпох.">
+                                        Подробнее
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <article class="card place-card">
+                                <div class="place-placeholder placeholder-fortress">
+                                    <img src="images/place-peter-paul-fortress.jpg" alt="Петропавловская крепость" loading="lazy">
+                                    <span class="favorite"><i class="bi bi-heart"></i></span>
+                                </div>
+                                <div class="card-body">
+                                    <span class="badge text-bg-success">История</span>
+                                    <h6>Петропавловская крепость</h6>
+                                    <small><i class="bi bi-geo-alt"></i> Заячий остров</small>
+                                    <div class="rating">★ 4.9 <span>(1 800 отзывов)</span></div>
+                                    <p>Историческое сердце города.</p>
+                                    <button class="btn btn-primary btn-sm w-100 details-button"
+                                        data-title="Петропавловская крепость"
+                                        data-description="Петропавловская крепость — историческое сооружение, с которого началась история Санкт-Петербурга. На её территории находятся музеи и собор.">
+                                        Подробнее
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <article class="card place-card">
+                                <div class="place-placeholder placeholder-kazan">
+                                    <img src="images/place-kazan-cathedral.jpg" alt="Казанский собор" loading="lazy">
+                                    <span class="favorite"><i class="bi bi-heart"></i></span>
+                                </div>
+                                <div class="card-body">
+                                    <span class="badge text-bg-warning">Архитектура</span>
+                                    <h6>Казанский собор</h6>
+                                    <small><i class="bi bi-geo-alt"></i> Казанская площадь</small>
+                                    <div class="rating">★ 4.6 <span>(4 019 отзывов)</span></div>
+                                    <p>Знаменитый собор в центре города.</p>
+                                    <button class="btn btn-primary btn-sm w-100 details-button"
+                                        data-title="Казанский собор"
+                                        data-description="Казанский собор — один из известных архитектурных памятников Петербурга. Он расположен на Невском проспекте и отличается величественной колоннадой.">
+                                        Подробнее
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- МАРШРУТ -->
+                <section id="route" class="content-section">
+                    <div class="section-title">
+                        <h2>Рекомендуемый маршрут на 1 день</h2>
+                        <span><i class="bi bi-clock"></i> Примерное время прогулки</span>
+                    </div>
+
+                    <div class="list-group route-list">
+                        <div class="list-group-item route-step">
+                            <span class="step-number">1</span>
+                            <div class="route-time">09:00</div>
+                            <div class="route-photo"><img src="images/place-palace-square.jpg" alt="Дворцовая площадь" loading="lazy"></div>
+                            <div class="route-description"><b>Дворцовая площадь</b><small>Начало маршрута</small></div>
+                        </div>
+                        <div class="list-group-item route-step">
+                            <span class="step-number">2</span>
+                            <div class="route-time">10:30</div>
+                            <div class="route-photo"><img src="images/place-hermitage.jpg" alt="Эрмитаж" loading="lazy"></div>
+                            <div class="route-description"><b>Эрмитаж</b><small>Музей и искусство</small></div>
+                        </div>
+                        <div class="list-group-item route-step">
+                            <span class="step-number">3</span>
+                            <div class="route-time">13:00</div>
+                            <div class="route-photo"><img src="images/place-isaac-cathedral.jpg" alt="Исаакиевский собор" loading="lazy"></div>
+                            <div class="route-description"><b>Исаакиевский собор</b><small>Архитектура</small></div>
+                        </div>
+                        <div class="list-group-item route-step">
+                            <span class="step-number">4</span>
+                            <div class="route-time">15:00</div>
+                            <div class="route-photo"><img src="images/place-nevsky-prospekt.jpg" alt="Невский проспект" loading="lazy"></div>
+                            <div class="route-description"><b>Невский проспект</b><small>Прогулка по городу</small></div>
+                        </div>
+                        <div class="list-group-item route-step">
+                            <span class="step-number">5</span>
+                            <div class="route-time">17:00</div>
+                            <div class="route-photo"><img src="images/place-kazan-cathedral.jpg" alt="Казанский собор" loading="lazy"></div>
+                            <div class="route-description"><b>Казанский собор</b><small>Завершение маршрута</small></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ПОЛЕЗНАЯ ИНФОРМАЦИЯ -->
+                <section id="useful" class="content-section">
+                    <div class="section-title"><h2>Полезная информация</h2></div>
+                    <div class="row g-2">
+                        <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon"><i class="bi bi-airplane-fill"></i></span><div><b>Как добраться</b><small>Самолёт, поезд, автобус</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon purple"><i class="bi bi-signpost-2-fill"></i></span><div><b>Где остановиться</b><small>Отели и гостиницы</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon orange"><i class="bi bi-cup-hot-fill"></i></span><div><b>Где поесть</b><small>Кафе и рестораны</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon green"><i class="bi bi-info-circle-fill"></i></span><div><b>Советы туристам</b><small>Карта, транспорт, время</small></div></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <aside class="col-lg-4">
+                <section class="side-card">
+                    <h6>Лучшее время для поездки</h6>
+                    <div class="season-tabs">
+                        <button class="season-btn active" data-season="spring"><i class="bi bi-flower1"></i><span>Весна</span></button>
+                        <button class="season-btn" data-season="summer"><i class="bi bi-sun"></i><span>Лето</span></button>
+                        <button class="season-btn" data-season="autumn"><i class="bi bi-leaf"></i><span>Осень</span></button>
+                        <button class="season-btn" data-season="winter"><i class="bi bi-snow"></i><span>Зима</span></button>
+                    </div>
+
+                    <div class="season-content">
+                        <div class="season-placeholder" id="seasonImage">
+                            <img src="images/season-spring-garden.jpg" alt="Весенний Петербург" loading="lazy">
+                        </div>
+                        <div>
+                            <b id="seasonTitle">Весна в Петербурге</b>
+                            <p id="seasonText">Город постепенно просыпается, а прогулки по паркам и набережным становятся особенно приятными.</p>
+                            <button class="btn btn-outline-primary btn-sm" id="seasonMore">Узнать больше</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="side-card weather-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Погода сегодня</h6>
+                        <small class="weather-city">Санкт-Петербург</small>
+                    </div>
+                    <div class="weather-main">
+                        <div class="weather-icon"><i class="bi bi-sun-fill"></i></div>
+                        <div>
+                            <div class="weather-temperature">+15°C</div>
+                            <b>Ясно</b>
+                            <small>Ощущается как +14°C</small>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div><i class="bi bi-droplet"></i> Влажность <b>65%</b></div>
+                        <div><i class="bi bi-wind"></i> Ветер <b>3 м/с</b></div>
+                        <div><i class="bi bi-speedometer2"></i> Давление <b>760 мм</b></div>
+                        <div><i class="bi bi-cloud-rain"></i> Осадки <b>0 мм</b></div>
+                    </div>
+                    <div class="demo-note">Демонстрационные показатели для учебного проекта</div>
+                </section>
+
+                <section class="side-card map-card" id="map">
+                    <h6><i class="bi bi-geo-alt"></i> Карта достопримечательностей</h6>
+                    <div id="cityMap" aria-label="Карта достопримечательностей Санкт-Петербурга"></div>
+                    <small class="map-caption">Нажмите на метку, чтобы увидеть название места.</small>
+                    <a class="btn btn-outline-primary btn-sm w-100 mt-2"
+                       href="https://yandex.ru/maps/?ll=30.3231%2C59.9386&amp;z=13"
+                       target="_blank" rel="noopener noreferrer">
+                        Открыть карту полностью
+                    </a>
+                </section>
+
+                <section class="side-card subscribe-card">
+                    <div class="subscribe-heading">
+                        <span><i class="bi bi-envelope-fill"></i></span>
+                        <div>
+                            <b>Подпишитесь на новости</b>
+                            <small>Получайте интересные новости о путешествиях по Петербургу.</small>
+                        </div>
+                    </div>
+                    <form id="subscribeForm">
+                        <input type="email" class="form-control" placeholder="Ваш email" required>
+                        <button class="btn btn-primary" type="submit">Подписаться</button>
+                    </form>
+                    <small id="subscribeMessage" aria-live="polite"></small>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-4">
+                    <div class="footer-brand">
+                        <span class="footer-logo"><i class="bi bi-buildings"></i></span>
+                        <div><b>Мой Петербург</b><small>Туристический путеводитель</small></div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <nav class="footer-nav">
+                        <a href="#home">Главная</a>
+                        <a href="#places">Достопримечательности</a>
+                        <a href="#route">Маршруты</a>
+                        <a href="#useful">Полезная информация</a>
+                    </nav>
+                </div>
+                <div class="col-md-3">
+                    <div class="social-links">
+                        <a href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><i class="bi bi-vk"></i></a>
+                        <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-bottom">© 2026 Мой Петербург. Учебный туристический проект.</div>
+        </div>
+    </footer>
+
 </div>
 
-<section id="home" class="hero">
-    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-        </div>
-
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="hero-slide hero-slide-one">
-                    <div class="container hero-content">
-                        <div class="hero-label">Путеводитель • Достопримечательности</div>
-                        <h1>Санкт-Петербург</h1>
-                        <h5>Город, в который хочется возвращаться</h5>
-                        <p>История, культура, архитектура и неповторимая атмосфера северной столицы России.</p>
-                        <a href="#route" class="btn btn-primary me-2">Посмотреть маршруты <i class="bi bi-arrow-right"></i></a>
-                        <a href="#places" class="btn btn-outline-light">Достопримечательности</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <div class="hero-slide hero-slide-two">
-                    <div class="container hero-content">
-                        <div class="hero-label">Архитектура • История</div>
-                        <h1>Величие Петербурга</h1>
-                        <h5>Каждая улица хранит свою историю</h5>
-                        <p>Откройте для себя дворцы, соборы, музеи и знаменитые набережные.</p>
-                        <a href="#places" class="btn btn-primary">Открыть достопримечательности</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <div class="hero-slide hero-slide-three">
-                    <div class="container hero-content">
-                        <div class="hero-label">Путешествия • Прогулки</div>
-                        <h1>Почувствуйте атмосферу города</h1>
-                        <h5>Ваше путешествие начинается здесь</h5>
-                        <p>Выберите интересные места и составьте собственный маршрут.</p>
-                        <a href="#route" class="btn btn-primary">Составить маршрут</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
-    </div>
-</section>
-
-<section class="categories-section">
-    <div class="container">
-        <div class="categories-row">
-            <a href="#places" class="category"><span class="category-icon blue"><i class="bi bi-briefcase-fill"></i></span><span><b>Все места</b><small>120+ объектов</small></span></a>
-            <a href="#places" class="category"><span class="category-icon purple"><i class="bi bi-bank"></i></span><span><b>Музеи</b><small>35 музеев</small><span class="badge rounded-pill text-bg-primary category-badge">Культура</span></span></a>
-            <a href="#places" class="category"><span class="category-icon orange"><i class="bi bi-building"></i></span><span><b>Архитектура</b><small>18 объектов</small><span class="badge rounded-pill text-bg-warning category-badge">Архитектура</span></span></a>
-            <a href="#places" class="category"><span class="category-icon yellow"><i class="bi bi-houses-fill"></i></span><span><b>Храмы</b><small>25 храмов</small><span class="badge rounded-pill text-bg-success category-badge">История</span></span></a>
-            <a href="#places" class="category"><span class="category-icon green"><i class="bi bi-tree-fill"></i></span><span><b>Парки</b><small>14 парков</small><span class="badge rounded-pill text-bg-success category-badge">Отдых</span></span></a>
-            <a href="#places" class="category"><span class="category-icon pink"><i class="bi bi-ticket-perforated-fill"></i></span><span><b>Развлечения</b><small>28 мест</small><span class="badge rounded-pill text-bg-danger category-badge">Досуг</span></span></a>
-        </div>
-    </div>
-</section>
-
-<main class="container main-layout">
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <section id="places" class="content-section">
-                <div class="section-title">
-                    <h2>Популярные достопримечательности</h2>
-                    <a href="#places">Все достопримечательности <i class="bi bi-arrow-right"></i></a>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-6 col-md-3">
-                        <article class="card place-card">
-                            <div class="place-placeholder placeholder-isaac">
-                                <img src="images/place-isaac-cathedral.jpg" alt="Исаакиевский собор" loading="lazy">
-                                <span class="favorite"><i class="bi bi-heart"></i></span>
-                            </div>
-                            <div class="card-body">
-                                <span class="badge text-bg-danger">Популярное</span>
-                                <h6>Исаакиевский собор</h6>
-                                <small><i class="bi bi-geo-alt"></i> Исаакиевская площадь</small>
-                                <div class="rating">★ 4.8 <span>(2 760 отзывов)</span></div>
-                                <p>Один из главных символов Санкт-Петербурга.</p>
-                                <button class="btn btn-primary btn-sm w-100 details-button"
-                                    data-title="Исаакиевский собор"
-                                    data-description="Исаакиевский собор — один из крупнейших храмов Санкт-Петербурга. Он известен величественной архитектурой и колоннадой с панорамным видом на город.">
-                                    Подробнее
-                                </button>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-6 col-md-3">
-                        <article class="card place-card">
-                            <div class="place-placeholder placeholder-hermitage">
-                                <img src="images/place-hermitage.jpg" alt="Государственный Эрмитаж" loading="lazy">
-                                <span class="favorite"><i class="bi bi-heart"></i></span>
-                            </div>
-                            <div class="card-body">
-                                <span class="badge text-bg-primary">Музей</span>
-                                <h6>Эрмитаж</h6>
-                                <small><i class="bi bi-geo-alt"></i> Дворцовая площадь</small>
-                                <div class="rating">★ 4.9 <span>(5 103 отзыва)</span></div>
-                                <p>Один из крупнейших музеев мира.</p>
-                                <button class="btn btn-primary btn-sm w-100 details-button"
-                                    data-title="Государственный Эрмитаж"
-                                    data-description="Эрмитаж — знаменитый музейный комплекс, расположенный в центре Санкт-Петербурга. В его коллекции представлены произведения искусства разных эпох.">
-                                    Подробнее
-                                </button>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-6 col-md-3">
-                        <article class="card place-card">
-                            <div class="place-placeholder placeholder-fortress">
-                                <img src="images/place-peter-paul-fortress.jpg" alt="Петропавловская крепость" loading="lazy">
-                                <span class="favorite"><i class="bi bi-heart"></i></span>
-                            </div>
-                            <div class="card-body">
-                                <span class="badge text-bg-success">История</span>
-                                <h6>Петропавловская крепость</h6>
-                                <small><i class="bi bi-geo-alt"></i> Заячий остров</small>
-                                <div class="rating">★ 4.9 <span>(1 800 отзывов)</span></div>
-                                <p>Историческое сердце города.</p>
-                                <button class="btn btn-primary btn-sm w-100 details-button"
-                                    data-title="Петропавловская крепость"
-                                    data-description="Петропавловская крепость — историческое сооружение, с которого началась история Санкт-Петербурга. На её территории находятся музеи и собор.">
-                                    Подробнее
-                                </button>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-6 col-md-3">
-                        <article class="card place-card">
-                            <div class="place-placeholder placeholder-kazan">
-                                <img src="images/place-kazan-cathedral.jpg" alt="Казанский собор" loading="lazy">
-                                <span class="favorite"><i class="bi bi-heart"></i></span>
-                            </div>
-                            <div class="card-body">
-                                <span class="badge text-bg-warning">Архитектура</span>
-                                <h6>Казанский собор</h6>
-                                <small><i class="bi bi-geo-alt"></i> Казанская площадь</small>
-                                <div class="rating">★ 4.6 <span>(4 019 отзывов)</span></div>
-                                <p>Знаменитый собор в центре города.</p>
-                                <button class="btn btn-primary btn-sm w-100 details-button"
-                                    data-title="Казанский собор"
-                                    data-description="Казанский собор — один из известных архитектурных памятников Петербурга. Он расположен на Невском проспекте и отличается величественной колоннадой.">
-                                    Подробнее
-                                </button>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section id="route" class="content-section">
-                <div class="section-title">
-                    <h2>Рекомендуемый маршрут на 1 день</h2>
-                    <span><i class="bi bi-clock"></i> Примерное время прогулки</span>
-                </div>
-
-                <div class="list-group route-list">
-                    <div class="list-group-item route-step">
-                        <span class="step-number">1</span>
-                        <div class="route-time">09:00</div>
-                        <div class="route-photo"><img src="images/place-palace-square.jpg" alt="Дворцовая площадь" loading="lazy"></div>
-                        <div class="route-description"><b>Дворцовая площадь</b><small>Начало маршрута</small></div>
-                    </div>
-                    <div class="list-group-item route-step">
-                        <span class="step-number">2</span>
-                        <div class="route-time">10:30</div>
-                        <div class="route-photo"><img src="images/place-hermitage.jpg" alt="Эрмитаж" loading="lazy"></div>
-                        <div class="route-description"><b>Эрмитаж</b><small>Музей и искусство</small></div>
-                    </div>
-                    <div class="list-group-item route-step">
-                        <span class="step-number">3</span>
-                        <div class="route-time">13:00</div>
-                        <div class="route-photo"><img src="images/place-isaac-cathedral.jpg" alt="Исаакиевский собор" loading="lazy"></div>
-                        <div class="route-description"><b>Исаакиевский собор</b><small>Архитектура</small></div>
-                    </div>
-                    <div class="list-group-item route-step">
-                        <span class="step-number">4</span>
-                        <div class="route-time">15:00</div>
-                        <div class="route-photo"><img src="images/place-nevsky-prospekt.jpg" alt="Невский проспект" loading="lazy"></div>
-                        <div class="route-description"><b>Невский проспект</b><small>Прогулка по городу</small></div>
-                    </div>
-                    <div class="list-group-item route-step">
-                        <span class="step-number">5</span>
-                        <div class="route-time">17:00</div>
-                        <div class="route-photo"><img src="images/place-kazan-cathedral.jpg" alt="Казанский собор" loading="lazy"></div>
-                        <div class="route-description"><b>Казанский собор</b><small>Завершение маршрута</small></div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="useful" class="content-section">
-                <div class="section-title"><h2>Полезная информация</h2></div>
-                <div class="row g-2">
-                    <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon"><i class="bi bi-airplane-fill"></i></span><div><b>Как добраться</b><small>Самолёт, поезд, автобус</small></div></div></div>
-                    <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon purple"><i class="bi bi-signpost-2-fill"></i></span><div><b>Где остановиться</b><small>Отели и гостиницы</small></div></div></div>
-                    <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon orange"><i class="bi bi-cup-hot-fill"></i></span><div><b>Где поесть</b><small>Кафе и рестораны</small></div></div></div>
-                    <div class="col-6 col-md-3"><div class="useful-card"><span class="useful-icon green"><i class="bi bi-info-circle-fill"></i></span><div><b>Советы туристам</b><small>Карта, транспорт, время</small></div></div></div>
-                </div>
-            </section>
-        </div>
-
-        <aside class="col-lg-4">
-            <section class="side-card">
-                <h6>Лучшее время для поездки</h6>
-                <div class="season-tabs">
-                    <button class="season-btn active" data-season="spring"><i class="bi bi-flower1"></i><span>Весна</span></button>
-                    <button class="season-btn" data-season="summer"><i class="bi bi-sun"></i><span>Лето</span></button>
-                    <button class="season-btn" data-season="autumn"><i class="bi bi-leaf"></i><span>Осень</span></button>
-                    <button class="season-btn" data-season="winter"><i class="bi bi-snow"></i><span>Зима</span></button>
-                </div>
-
-                <div class="season-content">
-                    <div class="season-placeholder" id="seasonImage">
-                        <img src="images/season-spring-garden.jpg" alt="Весенний Петербург" loading="lazy">
-                    </div>
-                    <div>
-                        <b id="seasonTitle">Весна в Петербурге</b>
-                        <p id="seasonText">Город постепенно просыпается, а прогулки по паркам и набережным становятся особенно приятными.</p>
-                        <button class="btn btn-outline-primary btn-sm" id="seasonMore">Узнать больше</button>
-                    </div>
-                </div>
-            </section>
-
-            <section class="side-card weather-card">
-                <div class="d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0">Погода сегодня</h6>
-                    <small class="weather-city">Санкт-Петербург</small>
-                </div>
-                <div class="weather-main">
-                    <div class="weather-icon"><i class="bi bi-sun-fill"></i></div>
-                    <div>
-                        <div class="weather-temperature">+15°C</div>
-                        <b>Ясно</b>
-                        <small>Ощущается как +14°C</small>
-                    </div>
-                </div>
-                <div class="weather-details">
-                    <div><i class="bi bi-droplet"></i> Влажность <b>65%</b></div>
-                    <div><i class="bi bi-wind"></i> Ветер <b>3 м/с</b></div>
-                    <div><i class="bi bi-speedometer2"></i> Давление <b>760 мм</b></div>
-                    <div><i class="bi bi-cloud-rain"></i> Осадки <b>0 мм</b></div>
-                </div>
-                <div class="demo-note">Демонстрационные показатели для учебного проекта</div>
-            </section>
-
-            <section class="side-card map-card" id="map">
-                <h6><i class="bi bi-geo-alt"></i> Карта достопримечательностей</h6>
-                <div id="cityMap" aria-label="Карта достопримечательностей Санкт-Петербурга"></div>
-                <small class="map-caption">Нажмите на метку, чтобы увидеть название места.</small>
-                <a class="btn btn-outline-primary btn-sm w-100 mt-2"
-                   href="https://yandex.ru/maps/?ll=30.3231%2C59.9386&amp;z=13"
-                   target="_blank" rel="noopener noreferrer">
-                    Открыть карту полностью
-                </a>
-            </section>
-
-            <section class="side-card subscribe-card">
-                <div class="subscribe-heading">
-                    <span><i class="bi bi-envelope-fill"></i></span>
-                    <div>
-                        <b>Подпишитесь на новости</b>
-                        <small>Получайте интересные новости о путешествиях по Петербургу.</small>
-                    </div>
-                </div>
-                <form id="subscribeForm">
-                    <input type="email" class="form-control" placeholder="Ваш email" required>
-                    <button class="btn btn-primary" type="submit">Подписаться</button>
-                </form>
-                <small id="subscribeMessage" aria-live="polite"></small>
-            </section>
-        </aside>
-    </div>
-</main>
-
-<footer class="footer">
-    <div class="container">
-        <div class="row align-items-center gy-3">
-            <div class="col-md-4">
-                <div class="footer-brand">
-                    <span class="footer-logo"><i class="bi bi-buildings"></i></span>
-                    <div><b>Мой Петербург</b><small>Туристический путеводитель</small></div>
-                </div>
-            </div>
-            <div class="col-md-5">
-                <nav class="footer-nav">
-                    <a href="#home">Главная</a>
-                    <a href="#places">Достопримечательности</a>
-                    <a href="#route">Маршруты</a>
-                    <a href="#useful">Полезная информация</a>
-                </nav>
-            </div>
-            <div class="col-md-3">
-                <div class="social-links">
-                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><i class="bi bi-vk"></i></a>
-                    <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <div class="footer-bottom">© 2026 Мой Петербург. Учебный туристический проект.</div>
-    </div>
-</footer>
-
+<!-- МОДАЛЬНОЕ ОКНО -->
 <div class="modal fade" id="placeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
